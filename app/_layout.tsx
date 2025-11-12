@@ -1,24 +1,56 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+// app/_layout.tsx
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Stack, useRouter } from 'expo-router';
+import React, { useEffect } from 'react';
+import { AuthProvider, useAuth } from '../context/auth';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+function RootLayoutNav() {
+  const { isAuthenticated, isLoading } = useAuth();
+  const router = useRouter();
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
+    // Jika sudah selesai loading, lakukan navigasi berdasarkan auth state
+    if (!isLoading) {
+      if (isAuthenticated) {
+        // User sudah login, bawa ke home (tabs)
+        router.replace('./(tabs)');
+      } else {
+        // User belum login, bawa ke welcome screen
+        router.replace('/');
+      }
+    }
+  }, [isAuthenticated, isLoading, router]);
+
+  // Tampilkan splash atau loading screen saat app melakukan pengecekan token
+  if (isLoading) {
+    return (
+      <Stack>
+        <Stack.Screen 
+          name="index" 
+          options={{ headerShown: false }} 
+        />
+      </Stack>
+    );
+  }
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
+    <Stack>
+      {/* Jika belum login, tampilkan welcome + auth screens */}
+        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+        <Stack.Screen name="course/[id]" options={{ headerShown: false }} />
+      
+      {/* Not found screen */}
+      <Stack.Screen name="+not-found" options={{ title: 'Oops!', headerShown: false }} />
+    </Stack>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <AuthProvider>
+      <RootLayoutNav />
+    </AuthProvider>
   );
 }
