@@ -33,8 +33,7 @@ const PhoneInputWithCountry: React.FC<PhoneInputProps> = ({
 
     // Fungsi simulasi untuk menampilkan picker negara
     const showCountryPicker = () => {
-        // Karena kita tidak menggunakan library pihak ketiga, kita simulasi
-        // dengan menampilkan Alert. Di implementasi nyata, ini akan membuka modal.
+        
         const options = countryData.map(c => `${c.flag} ${c.name} (${c.code})`);
 
         Alert.alert(

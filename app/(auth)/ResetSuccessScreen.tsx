@@ -1,12 +1,12 @@
 // project-ppm/app/(auth)/ResetSuccessScreen.tsx
 
-import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, Image, TouchableOpacity } from 'react-native';
 import { router } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS } from '../../styles/colors';
 // 💡 PERBAIKAN: Import Button yang hilang
-import Button from '../../components/common/Button'; 
-import { FontAwesome } from '@expo/vector-icons'; 
+import { FontAwesome } from '@expo/vector-icons';
 
 const LOGO_IMAGE = require('../../assets/images/logo.png');
 const REDIRECT_TIME = 5; 
@@ -16,7 +16,7 @@ const ResetSuccessScreen = () => {
     
     const navigateToLogin = () => {
         // Kembali ke halaman Login utama setelah reset
-        router.replace('./(auth)/LoginScreen'); 
+        router.replace('/(auth)/LoginScreen'); 
     };
 
     // LOGIC TIMER 

@@ -1,12 +1,13 @@
 // project-ppm/app/(auth)/ForgotPasswordScreen.tsx
 
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Image } from 'react-native';
 import { router } from 'expo-router';
+import React, { useState } from 'react';
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS } from '../../styles/colors';
 
-import InputField from '../../components/common/InputField';
 import Button from '../../components/common/Button';
+import InputField from '../../components/common/InputField';
 
 type ResetMethod = 'phone' | 'email';
 const LOGO_IMAGE = require('../../assets/images/Logo Crochet.png');
@@ -31,7 +32,7 @@ const ForgotPasswordScreen = () => {
     console.log(`Submitting reset request via ${method}: ${inputValue}`);
     // Arahkan ke layar OTP
     router.push({
-      pathname: './(auth)/ResetConfirmationScreen',
+      pathname: '/(auth)/ResetConfirmationScreen',
       params: { method: method } // Kirim parameter 'email' atau 'phone'
     });
   };

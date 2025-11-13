@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, Alert } from 'react-native'; // Hapus Image jika tidak diperlukan
 import { router } from 'expo-router';
-import { COLORS } from '../../styles/colors';
+import React, { useEffect, useState } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'; // Hapus Image jika tidak diperlukan
+import { SafeAreaView } from 'react-native-safe-area-context';
 import SuccessCheckmark from '../../components/common/SuccessCheckmark'; // Import komponen centang
+import { COLORS } from '../../styles/colors';
 
 // const LOGO_IMAGE = require('../../assets/images/logo.png'); // Tidak digunakan lagi jika ada SuccessCheckmark
 const REDIRECT_TIME = 5; // Waktu hitung mundur (5 detik)
@@ -13,7 +14,7 @@ const RegistrationSuccessScreen = () => {
     // Fungsi untuk mengarahkan pengguna
     const navigateToNextScreen = () => {
         console.log('Redirecting to Login/Home screen...');
-        router.replace('./(auth)/LoginScreen'); // Mengarahkan ke Login Screen
+        router.replace('/(auth)/LoginScreen'); // Mengarahkan ke Login Screen
     };
 
     // LOGIC HITUNG MUNDUR (TIMER)

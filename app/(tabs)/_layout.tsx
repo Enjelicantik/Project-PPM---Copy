@@ -1,72 +1,58 @@
-// project-ppm/app/(tabs)/_layout.tsx
-
+// app/(tabs)/_layout.tsx
 import React from 'react';
-import { Tabs } from 'expo-router';
-import { FontAwesome } from '@expo/vector-icons';
-import { COLORS } from '../../styles/colors';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import TabIcon from '../../components/TabIcon';
 
-// Fungsi bantuan untuk membuat ikon tab
-function TabBarIcon(props: {
-  name: React.ComponentProps<typeof FontAwesome>['name'];
-  color: string;
-}) {
-  return <FontAwesome size={28} style={{ marginBottom: -3 }} {...props} />;
-}
+const Tab = createBottomTabNavigator();
+
+const PINK_COLOR = '#E91E63'; // Warna Pink sesuai desain Anda
 
 export default function TabLayout() {
   return (
-    <Tabs
+    <Tab.Navigator
       screenOptions={{
-        tabBarActiveTintColor: COLORS.primary, // Warna ikon aktif (Biru)
-        tabBarInactiveTintColor: COLORS.textSecondary, // Warna ikon non-aktif (Abu-abu)
-        tabBarStyle: {
-          height: 60, // Tinggi Tab Bar (sesuai desain)
-          paddingBottom: 5,
-          paddingTop: 5,
-          borderTopColor: '#f0f0f0',
-        },
-        headerShown: false, // Sembunyikan header default
+        tabBarActiveTintColor: PINK_COLOR,
+        tabBarInactiveTintColor: '#888',
+        headerShown: false,
+        tabBarStyle: { height: 60, paddingBottom: 5 },
       }}
     >
-      {/* 1. TAB HOME */}
-      <Tabs.Screen
-        name="index" // Merujuk ke app/(tabs)/index.tsx
+      <Tab.Screen
+        name="index"
+        component={() => <></>}
         options={{
           title: 'Home',
-          tabBarLabel: 'Home',
-          tabBarIcon: ({ color }) => <TabBarIcon name="home" color={color} />,
+          tabBarIcon: ({ color }) => <TabIcon name="home-variant-outline" color={color} label="Home" />,
+          tabBarLabel: () => null, // Menghilangkan label teks bawaan
         }}
       />
-
-      {/* 2. TAB COURSES */}
-      <Tabs.Screen
-        name="courses" // Merujuk ke app/(tabs)/courses.tsx
+      <Tab.Screen
+        name="categories"
+        component={() => <></>}
         options={{
-          title: 'Courses',
-          tabBarLabel: 'Courses',
-          tabBarIcon: ({ color }) => <TabBarIcon name="book" color={color} />,
+          title: 'Category',
+          tabBarIcon: ({ color }) => <TabIcon name="tag-multiple-outline" color={color} label="Category" />,
+          tabBarLabel: () => null,
         }}
       />
-
-      {/* 3. TAB QUIZ */}
-      <Tabs.Screen
-        name="quiz" // Merujuk ke app/(tabs)/quiz.tsx
+      <Tab.Screen
+        name="basket"
+        component={() => <></>}
         options={{
-          title: 'Quiz',
-          tabBarLabel: 'Quiz',
-          tabBarIcon: ({ color }) => <TabBarIcon name="edit" color={color} />, // Menggunakan edit untuk Quiz
+          title: 'Basket',
+          tabBarIcon: ({ color }) => <TabIcon name="basket-outline" color={color} label="Basket" />,
+          tabBarLabel: () => null,
         }}
       />
-      
-      {/* 4. TAB PROFILE */}
-      <Tabs.Screen
-        name="profile" // Merujuk ke app/(tabs)/profile.tsx
+      <Tab.Screen
+        name="profile"
+        component={() => <></>}
         options={{
           title: 'Profile',
-          tabBarLabel: 'Profile',
-          tabBarIcon: ({ color }) => <TabBarIcon name="user" color={color} />,
+          tabBarIcon: ({ color }) => <TabIcon name="account-outline" color={color} label="Profile" />,
+          tabBarLabel: () => null,
         }}
       />
-    </Tabs>
+    </Tab.Navigator>
   );
 }

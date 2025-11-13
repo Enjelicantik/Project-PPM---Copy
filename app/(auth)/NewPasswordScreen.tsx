@@ -1,13 +1,14 @@
 // project-ppm/app/(auth)/NewPasswordScreen.tsx
 
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, Image, TouchableOpacity } from 'react-native';
 import { router } from 'expo-router';
+import React, { useState } from 'react';
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS } from '../../styles/colors';
 
 // Komponen yang sudah kita buat
-import InputField from '../../components/common/InputField';
 import Button from '../../components/common/Button';
+import InputField from '../../components/common/InputField';
 
 const LOGO_IMAGE = require('../../assets/images/logo.png'); 
 
@@ -28,7 +29,7 @@ const NewPasswordScreen = () => {
     console.log('Password has been successfully reset. Redirecting to success screen...');
 
     // Jika sukses, arahkan ke layar sukses reset password
-    router.replace('./(auth)/ResetSuccessScreen'); 
+    router.replace('/(auth)/ResetSuccessScreen'); 
   };
   
   const handleHelpCenter = () => {

@@ -3,7 +3,8 @@
 import { FontAwesome } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
-import { Image, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '../../context/auth';
 import { COLORS } from '../../styles/colors';
 
@@ -11,8 +12,7 @@ import { COLORS } from '../../styles/colors';
 import Button from '../../components/common/Button';
 import InputField from '../../components/common/InputField';
 
-const LOGO_IMAGE = require('../../assets/images/logo.png'); // Pastikan path logo benar
-
+const LOGO_IMAGE = require('../../assets/images/Logo Crochet.png'); 
 const LoginScreen = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -32,16 +32,17 @@ const LoginScreen = () => {
     // Panggil signIn untuk update auth state
     signIn();
     
-    // Navigasi otomatis akan terjadi via useEffect di _layout.tsx
-    // Jadi kita tidak perlu router.replace di sini
+    // Navigasi ke home (tabs) setelah login berhasil
+    router.replace('/(tabs)');
+    
   };
   
   const handleRegister = () => {
-    router.push('./(auth)/RegisterScreen');
+    router.push('/(auth)/RegisterScreen');
   };
 
   const handleForgotPassword = () => {
-    router.push('./(auth)/ForgotPasswordScreen');
+    router.push('/(auth)/ForgotPasswordScreen');
   };
   
   const handleGoogleLogin = () => {
@@ -95,7 +96,7 @@ const LoginScreen = () => {
 
             {/* Tombol Google Login */}
             <TouchableOpacity onPress={handleGoogleLogin} style={styles.googleButton}>
-                <FontAwesome name="google" size={24} color={COLORS.textPrimary} style={{marginRight: 10}} />
+                <FontAwesome name="google" size={24} color={COLORS.background} style={{marginRight: 10}} />
                 <Text style={styles.googleButtonText}>Google</Text>
             </TouchableOpacity>
 
@@ -134,12 +135,12 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 32,
         fontWeight: 'bold',
-        color: COLORS.textPrimary,
+        color: COLORS.primary,
         marginBottom: 10,
     },
     subtitle: {
         fontSize: 16,
-        color: '#666',
+        color: '#ffffff',
         textAlign: 'center',
         marginBottom: 40,
     },
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
         marginBottom: 20,
     },
     forgotPasswordText: {
-        color: COLORS.textPrimary,
+        color: COLORS.primary,
         fontSize: 14,
         fontWeight: '600',
     },
@@ -171,7 +172,7 @@ const styles = StyleSheet.create({
     },
     orText: {
         marginHorizontal: 15,
-        color: '#888',
+        color: '#ffffff',
         fontSize: 14,
         fontWeight: '600',
     },
@@ -185,13 +186,13 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
         borderRadius: 10,
         borderWidth: 1,
-        borderColor: '#E0E0E0',
+        borderColor: '#ffffff',
         backgroundColor: '#fff',
     },
     googleButtonText: {
         fontSize: 16,
         fontWeight: 'bold',
-        color: COLORS.textPrimary,
+        color: COLORS.background,
     },
 
     // Gaya untuk Register
@@ -202,12 +203,12 @@ const styles = StyleSheet.create({
     },
     registerText: {
         fontSize: 16,
-        color: '#888',
+        color: '#ffffff',
     },
     registerLink: {
         fontSize: 16,
         fontWeight: '600',
-        color: COLORS.textPrimary,
+        color: COLORS.primary,
     },
 });
 

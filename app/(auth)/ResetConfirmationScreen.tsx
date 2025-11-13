@@ -1,10 +1,11 @@
 // project-ppm/app/(auth)/ResetConfirmationScreen.tsx
 
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, Image } from 'react-native';
-import { router, useLocalSearchParams } from 'expo-router'; 
+import { router, useLocalSearchParams } from 'expo-router';
+import React from 'react';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Button from '../../components/common/Button';
 import { COLORS } from '../../styles/colors';
-import Button from '../../components/common/Button'; 
 
 const LOGO_IMAGE = require('../../assets/images/logo.png'); 
 
@@ -37,14 +38,14 @@ const ResetConfirmationScreen = () => {
     
     const handleCancel = () => {
         // Kembali ke Login Screen
-        router.replace('./(auth)/LoginScreen'); 
+        router.replace('/(auth)/LoginScreen'); 
     };
     
     // 💡 FUNGSI BARU: SIMULASI KLIK LINK DARI EMAIL/SMS
     const handleLinkVerification = () => {
         console.log('Simulasi: Link/Kode diverifikasi, mengarahkan ke New Password Screen...');
         // Arahkan ke layar New Password
-        router.replace('./(auth)/NewPasswordScreen');
+        router.replace('/(auth)/NewPasswordScreen');
     };
 
     const handleHelpCenter = () => {

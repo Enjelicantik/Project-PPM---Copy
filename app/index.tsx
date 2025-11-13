@@ -1,16 +1,16 @@
 // project-ppm/app/index.tsx
 
 import React from 'react';
-import { 
-    View, 
-    Text, 
-    StyleSheet, // <<< Pastikan StyleSheet di-import dari 'react-native'
-    SafeAreaView, 
-    TouchableOpacity, 
-    Image 
+import {
+  Image, // <<< Pastikan StyleSheet di-import dari 'react-native'
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { router } from 'expo-router'; 
+import { router } from 'expo-router';
 import { COLORS } from '../styles/colors';
 
 const LOGO_IMAGE = require('../assets/images/Logo Crochet.png'); 
@@ -21,7 +21,7 @@ const WelcomeScreen = () => {
   const handleGetStarted = () => {
   
     console.log('Pindah ke halaman Login!');
-    router.replace('./(auth)/LoginScreen'); 
+    router.replace('/(auth)/LoginScreen'); 
   };
 
   return (
@@ -37,8 +37,7 @@ const WelcomeScreen = () => {
 
         {/* 2. Slogan */}
         <Text style={styles.slogan}>
-          The best app for
-          self-study
+          The best Crochet app with Unlimited Cuteness!
         </Text>
 
         {/* 3. Tombol "Get Started!" */}
@@ -62,7 +61,6 @@ const WelcomeScreen = () => {
   );
 };
 
-// <--- BAGIAN INI SANGAT PENTING! (Tempat 'styles' Didefinisikan) --->
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
@@ -75,14 +73,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
   logo: {
-    width: 80, 
+    width: 100, 
     height: 80, 
     marginBottom: 50,
   },
   slogan: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: COLORS.textPrimary,
+    color: COLORS.primary,
     textAlign: 'center',
     marginBottom: 80, 
     lineHeight: 38,
@@ -92,7 +90,7 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     paddingHorizontal: 50,
     borderRadius: 8,
-    shadowColor: COLORS.textPrimary, 
+    shadowColor: COLORS.primary, 
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 5,
@@ -112,12 +110,12 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#CCCCCC',
+    backgroundColor: '#ffffff',
     marginHorizontal: 5,
   },
   activeDot: {
     width: 15, 
-    backgroundColor: COLORS.textPrimary, 
+    backgroundColor: COLORS.primary, 
   },
 });
 

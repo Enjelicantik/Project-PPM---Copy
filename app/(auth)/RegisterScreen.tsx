@@ -1,14 +1,15 @@
-import React, { useState, useMemo } from 'react'; 
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, Image, ScrollView, Alert } from 'react-native';
-import { router } from 'expo-router';
 import Checkbox from 'expo-checkbox';
-import { COLORS } from '../../styles/colors'; 
+import { router } from 'expo-router';
+import React, { useMemo, useState } from 'react';
+import { Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { COLORS } from '../../styles/colors';
 
+import Button from '../../components/common/Button';
 import InputField from '../../components/common/InputField';
-import Button from '../../components/common/Button'; 
 import PhoneInputWithCountry from '../../components/common/PhoneInputWithCountry'; // <-- Import komponen baru
 
-const LOGO_IMAGE = require('../../assets/images/logo.png'); 
+const LOGO_IMAGE = require('../../assets/images/Logo Crochet.png'); 
 
 const RegisterScreen = () => {
     const [agreed, setAgreed] = useState(false);
@@ -33,8 +34,6 @@ const RegisterScreen = () => {
         return !agreed || !isFormValid;
     }, [agreed, username, email, phone, password, confirmPassword]);
 
-    // Warna tombol akan diatur oleh komponen Button, 
-    // tapi kita pertahankan logic di sini untuk penentuan status disabled
     const buttonColor = isButtonDisabled ? '#B0B0B0' : COLORS.primary; 
 
     const handleRegister = () => {
@@ -52,7 +51,7 @@ const RegisterScreen = () => {
         console.log(`Phone: ${countryCode} ${phone}`); // Menggunakan kode negara
         
         // Setelah registrasi berhasil, arahkan ke layar OTP
-        router.push('./(auth)/OTPScreen'); 
+        router.push('/(auth)/OTPScreen'); 
     };
     
     const handleHelpCenter = () => {

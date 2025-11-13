@@ -1,235 +1,209 @@
-// project-ppm/app/(tabs)/profile.tsx
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import React, { useState } from 'react';
+import { Image, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import React from 'react';
-import { 
-    View, 
-    Text, 
-    StyleSheet, 
-    SafeAreaView, 
-    ScrollView, 
-    TouchableOpacity, 
-    Alert 
-} from 'react-native';
-import { FontAwesome, Ionicons } from '@expo/vector-icons';
-import { COLORS } from '../../styles/colors';
-import Button from '../../components/common/Button';
-import { useAuth } from '../../context/auth'; // Import useAuth untuk fungsi signOut
+const PINK_COLOR = '#E91E63';
 
-// --- DATA MENU SETTING ---
-const settingsMenu = [
-    { icon: 'user-circle-o', name: 'Edit Profile', action: 'edit' },
-    { icon: 'lock', name: 'Change Password', action: 'password' },
-    { icon: 'bell-o', name: 'Notifications', action: 'notifications' },
-    { icon: 'file-text-o', name: 'Terms & Conditions', action: 'terms' },
-    { icon: 'info-circle', name: 'Help & Support', action: 'help' },
+// Tipe data untuk item menu
+interface ProfileMenuItem {
+  id: string;
+  name: string;
+  description: string;
+  icon: keyof typeof MaterialCommunityIcons.glyphMap;
+  isToggle?: boolean; // Menunjukkan apakah item ini memiliki switch
+}
+
+// Data dummy menu
+const menuItems: ProfileMenuItem[] = [
+  { id: '1', name: 'Privacy Settings', description: 'Change your security', icon: 'lock-outline' },
+  { id: '2', name: 'Mabbie Password', description: 'Password reset or number', icon: 'key-outline' },
+  { id: '3', name: 'Notification Settings', description: 'Change your sessions & settings', icon: 'bell-outline', isToggle: true },
+  { id: '4', name: 'Language', description: 'Change app language', icon: 'web' },
+  { id: '5', name: 'Theme', description: 'Change app theme to dark or light', icon: 'theme-light-dark', isToggle: true },
+  { id: '6', name: 'Help & Support', description: 'App policies to peers toy', icon: 'help-circle-outline' },
+  { id: '7', name: 'Logout', description: 'Sign out from the app', icon: 'logout' },
 ];
 
-// --- KOMPONEN ITEM MENU ---
-const MenuItem: React.FC<{ item: typeof settingsMenu[0] }> = ({ item }) => {
-    return (
-        <TouchableOpacity style={styles.menuItem} onPress={() => console.log(`Navigating to ${item.name}`)}>
-            <View style={styles.menuLeft}>
-                <FontAwesome name={item.icon as any} size={24} color={COLORS.primary} style={styles.menuIcon} />
-                <Text style={styles.menuText}>{item.name}</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={20} color={COLORS.textSecondary} />
+interface MenuItemProps {
+  item: ProfileMenuItem;
+  onPress: (id: string) => void;
+}
+
+const ProfileMenuItemComponent: React.FC<MenuItemProps> = ({ item, onPress }) => {
+  const [isEnabled, setIsEnabled] = useState(false);
+  const toggleSwitch = () => setIsEnabled(previousState => !previousState);
+
+  return (
+    <TouchableOpacity style={styles.menuItem} onPress={() => onPress(item.id)} disabled={item.isToggle}>
+      <MaterialCommunityIcons name={item.icon} size={24} color={PINK_COLOR} style={styles.menuIcon} />
+      <View style={styles.menuTextContainer}>
+        <Text style={styles.menuTitle}>{item.name}</Text>
+        <Text style={styles.menuDescription}>{item.description}</Text>
+      </View>
+      
+      {item.isToggle ? (
+        // Menampilkan Switch jika item adalah toggle
+        <Switch
+          trackColor={{ false: "#767577", true: PINK_COLOR }}
+          thumbColor={isEnabled ? "#f4f3f4" : "#f4f3f4"}
+          onValueChange={toggleSwitch}
+          value={isEnabled}
+        />
+      ) : (
+        // Menampilkan panah jika item biasa
+        <MaterialCommunityIcons name="chevron-right" size={24} color="#555" />
+      )}
+    </TouchableOpacity>
+  );
+};
+
+export default function ProfileScreen() {
+  
+  const handleMenuItemPress = (id: string) => {
+    console.log(`Menu ${id} ditekan!`);
+    if (id === '7') {
+      // Logika Logout
+      alert('Anda telah Logout!');
+    }
+    // Logika navigasi ke halaman lain
+  };
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Profile</Text>
+        <TouchableOpacity>
+          <MaterialCommunityIcons name="cog-outline" size={28} color="#fff" />
         </TouchableOpacity>
-    );
-};
+      </View>
+      
+      <ScrollView style={styles.container}>
+        {/* User Profile Card */}
+        <View style={styles.profileCard}>
+          <Image 
+            source={{ uri: 'https://via.placeholder.com/80/FFC0CB/000000?Text=U' }} 
+            style={styles.userImage} 
+          />
+          <Text style={styles.userName}>ENJEL</Text>
+          <Text style={styles.userEmail}>anjel062053@gmail.com</Text>
+          <TouchableOpacity style={styles.editProfileButton}>
+            <Text style={styles.editProfileText}>Edit Profil</Text>
+          </TouchableOpacity>
+        </View>
 
-
-// --- LAYAR UTAMA PROFILE ---
-const ProfileScreen = () => {
-    // Ambil fungsi signOut dari Auth Context
-    const { signOut } = useAuth();
-    
-    // Data dummy user
-    const user = {
-        name: 'Alexander',
-        email: 'alex.doe@example.com',
-        initials: 'AD'
-    };
-
-    const handleLogout = () => {
-        Alert.alert(
-            "Logout",
-            "Are you sure you want to log out?",
-            [
-                {
-                    text: "Cancel",
-                    style: "cancel"
-                },
-                { 
-                    text: "Logout", 
-                    onPress: () => signOut() // Panggil fungsi signOut untuk mengubah status otentikasi
-                }
-            ]
-        );
-    };
-
-    return (
-        <SafeAreaView style={styles.safeArea}>
-            <View style={styles.header}>
-                <Text style={styles.headerTitle}>Profile</Text>
-            </View>
-            
-            <ScrollView contentContainerStyle={styles.scrollContainer} showsVerticalScrollIndicator={false}>
-                
-                {/* Bagian Info Pengguna */}
-                <View style={styles.userInfoContainer}>
-                    <View style={styles.avatar}>
-                        <Text style={styles.avatarText}>{user.initials}</Text>
-                    </View>
-                    <Text style={styles.userName}>{user.name}</Text>
-                    <Text style={styles.userEmail}>{user.email}</Text>
-                    
-                    {/* Edit Profile Button (sesuai desain) */}
-                    <TouchableOpacity style={styles.editProfileButton}>
-                        <Text style={styles.editProfileText}>Edit Profile</Text>
-                    </TouchableOpacity>
-                </View>
-
-                {/* Bagian Menu Pengaturan */}
-                <View style={styles.menuContainer}>
-                    <Text style={styles.sectionTitle}>Settings</Text>
-                    {settingsMenu.map((item) => (
-                        <MenuItem key={item.name} item={item} />
-                    ))}
-                </View>
-
-                {/* Tombol Logout */}
-                <View style={styles.logoutButtonWrapper}>
-                    <Button 
-                        title="Logout" 
-                        onPress={handleLogout} 
-                        style={styles.logoutButton}
-                    />
-                </View>
-
-            </ScrollView>
-        </SafeAreaView>
-    );
-};
+        {/* Daftar Menu */}
+        <View style={styles.menuSection}>
+          {menuItems.map((item) => (
+            <ProfileMenuItemComponent key={item.id} item={item} onPress={handleMenuItemPress} />
+          ))}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
 
 const styles = StyleSheet.create({
-    safeArea: {
-        flex: 1,
-        backgroundColor: COLORS.background,
-    },
-    header: {
-        paddingTop: 10,
-        paddingHorizontal: 20,
-        marginBottom: 10,
-    },
-    headerTitle: {
-        fontSize: 32,
-        fontWeight: 'bold',
-        color: COLORS.textPrimary,
-    },
-    scrollContainer: {
-        paddingHorizontal: 20,
-        paddingBottom: 40, // Ruang di bawah
-    },
-    
-    // --- User Info Styles ---
-    userInfoContainer: {
-        alignItems: 'center',
-        paddingVertical: 30,
-        backgroundColor: COLORS.white,
-        borderRadius: 15,
-        marginBottom: 30,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 5,
-        elevation: 2,
-    },
-    avatar: {
-        width: 80,
-        height: 80,
-        borderRadius: 40,
-        backgroundColor: COLORS.primary,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginBottom: 15,
-    },
-    avatarText: {
-        color: COLORS.white,
-        fontSize: 32,
-        fontWeight: 'bold',
-    },
-    userName: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: COLORS.textPrimary,
-        marginBottom: 5,
-    },
-    userEmail: {
-        fontSize: 16,
-        color: COLORS.textSecondary,
-        marginBottom: 15,
-    },
-    editProfileButton: {
-        borderWidth: 1,
-        borderColor: COLORS.primary,
-        paddingHorizontal: 20,
-        paddingVertical: 8,
-        borderRadius: 20,
-    },
-    editProfileText: {
-        color: COLORS.primary,
-        fontWeight: '600',
-    },
-    
-    // --- Menu Settings Styles ---
-    menuContainer: {
-        backgroundColor: COLORS.white,
-        borderRadius: 15,
-        paddingHorizontal: 15,
-        paddingVertical: 10,
-        marginBottom: 30,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.05,
-        shadowRadius: 5,
-        elevation: 2,
-    },
-    sectionTitle: {
-        fontSize: 18,
-        fontWeight: 'bold',
-        color: COLORS.textPrimary,
-        paddingVertical: 10,
-        paddingHorizontal: 5,
-    },
-    menuItem: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingVertical: 15,
-        borderBottomWidth: 1,
-        borderBottomColor: COLORS.grayLight,
-    },
-    menuLeft: {
-        flexDirection: 'row',
-        alignItems: 'center',
-    },
-    menuIcon: {
-        marginRight: 15,
-        width: 30, // untuk memastikan teks sejajar
-        textAlign: 'center',
-    },
-    menuText: {
-        fontSize: 16,
-        color: COLORS.textPrimary,
-    },
-    
-    // --- Logout Button Styles ---
-    logoutButtonWrapper: {
-        paddingHorizontal: 20,
-    },
-    logoutButton: {
-        backgroundColor: COLORS.error, // Gunakan warna merah untuk Logout
-    }
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  header: {
+    backgroundColor: PINK_COLOR,
+    paddingHorizontal: 20,
+    paddingTop: 15,
+    paddingBottom: 25,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderBottomLeftRadius: 25,
+    borderBottomRightRadius: 25,
+  },
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#fff',
+  },
+  container: {
+    flex: 1,
+    backgroundColor: '#f9f9f9',
+  },
+  profileCard: {
+    alignItems: 'center',
+    padding: 20,
+    marginHorizontal: 20,
+    marginTop: -15, // Ditarik ke atas agar overlap dengan header
+    backgroundColor: '#fff',
+    borderRadius: 15,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 5,
+    marginBottom: 20,
+  },
+  userImage: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    marginBottom: 10,
+    backgroundColor: '#f0f0f0',
+  },
+  userName: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  userEmail: {
+    fontSize: 14,
+    color: '#777',
+    marginBottom: 10,
+  },
+  editProfileButton: {
+    borderWidth: 1,
+    borderColor: PINK_COLOR,
+    borderRadius: 20,
+    paddingHorizontal: 15,
+    paddingVertical: 5,
+    marginTop: 5,
+  },
+  editProfileText: {
+    color: PINK_COLOR,
+    fontWeight: '600',
+  },
+  menuSection: {
+    backgroundColor: '#fff',
+    marginHorizontal: 20,
+    borderRadius: 15,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 3,
+    elevation: 2,
+    paddingVertical: 10,
+    marginBottom: 30,
+  },
+  menuItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 15,
+    paddingHorizontal: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+  },
+  menuIcon: {
+    marginRight: 15,
+  },
+  menuTextContainer: {
+    flex: 1,
+  },
+  menuTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  menuDescription: {
+    fontSize: 12,
+    color: '#777',
+  },
 });
-
-export default ProfileScreen;

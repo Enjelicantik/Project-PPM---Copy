@@ -2,7 +2,9 @@
 
 import { Stack, useRouter } from 'expo-router';
 import React, { useEffect } from 'react';
+import { ActivityIndicator, View } from 'react-native';
 import { AuthProvider, useAuth } from '../context/auth';
+import { COLORS } from '../styles/colors';
 
 function RootLayoutNav() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -13,7 +15,7 @@ function RootLayoutNav() {
     if (!isLoading) {
       if (isAuthenticated) {
         // User sudah login, bawa ke home (tabs)
-        router.replace('./(tabs)');
+        router.replace('/(tabs)');
       } else {
         // User belum login, bawa ke welcome screen
         router.replace('/');
@@ -21,28 +23,20 @@ function RootLayoutNav() {
     }
   }, [isAuthenticated, isLoading, router]);
 
-  // Tampilkan splash atau loading screen saat app melakukan pengecekan token
+  // Tampilkan loading screen saat app melakukan pengecekan token
   if (isLoading) {
     return (
-      <Stack>
-        <Stack.Screen 
-          name="index" 
-          options={{ headerShown: false }} 
-        />
-      </Stack>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: COLORS.background }}>
+        <ActivityIndicator size="large" color={COLORS.primary} />
+      </View>
     );
   }
 
   return (
-    <Stack>
-      {/* Jika belum login, tampilkan welcome + auth screens */}
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="course/[id]" options={{ headerShown: false }} />
-      
-      {/* Not found screen */}
-      <Stack.Screen name="+not-found" options={{ title: 'Oops!', headerShown: false }} />
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="index" />
+      <Stack.Screen name="(auth)" />
+      <Stack.Screen name="(tabs)" />
     </Stack>
   );
 }

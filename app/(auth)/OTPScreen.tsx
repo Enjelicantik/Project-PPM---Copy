@@ -1,8 +1,9 @@
 // project-ppm/app/(auth)/OTPScreen.tsx
 
-import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView } from 'react-native';
 import { router } from 'expo-router';
+import React, { useEffect, useState } from 'react';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS } from '../../styles/colors';
 
 // Komponen yang sudah kita buat
@@ -38,7 +39,7 @@ const OTPScreen = () => {
       // Di sini lakukan verifikasi OTP ke API
       
       // Jika sukses (Contoh: Navigasi ke Registration Successful - Page 8)
-      router.replace('./(auth)/RegistrationSuccessScreen'); 
+      router.push('/(auth)/RegistrationSuccessScreen'); 
     } else {
       alert(`Please enter the complete ${OTP_LENGTH}-digit OTP.`);
     }
